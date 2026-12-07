@@ -1,833 +1,1433 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RKG Web Studio — Digital Architecture • Creative AI • Web Systems</title>
 
+  <!-- Google Fonts: Orbitron, Exo 2, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06080d',
+            obsidianLight: '#0c101a',
+            neonCyan: '#00f0ff',
+            electricMagenta: '#ff2a85',
+            warmGold: '#f5b749',
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            exo: ['"Exo 2"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            'cyan-glow': '0 0 25px rgba(0, 240, 255, 0.25)',
+            'magenta-glow': '0 0 25px rgba(255, 42, 133, 0.25)',
+            'gold-glow': '0 0 25px rgba(245, 183, 73, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RKG Web Studio</title>
+  <style>
+    :root {
+      --bg-obsidian: #06080d;
+      --neon-cyan: #00f0ff;
+      --electric-magenta: #ff2a85;
+      --warm-gold: #f5b749;
+    }
 
-    <!-- Bootstrap 5 CSS (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,600;1,400&family=JetBrains+Mono:wght@300&display=swap" rel="stylesheet">
-    <link href="css/style.css" rel="stylesheet" />
-    <link href="css/upbutton.css" rel="stylesheet" />
-    <link rel="icon" href="images/logo.jpg" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="images/logo.jpg">
-    <link rel="apple-touch-icon" href="images/logo.jpg">
-    <link rel="manifest" href="/site.webmanifest">
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      background-color: var(--bg-obsidian);
+      color: #e6edf7;
+      font-family: 'Exo 2', sans-serif;
+      overflow-x: hidden;
+      selection-background-color: rgba(0, 240, 255, 0.3);
+    }
 
+    ::selection {
+      background: rgba(0, 240, 255, 0.28);
+      color: #ffffff;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #00f0ff55, #ff2a8555);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, #00f0ffaa, #ff2a85aa);
+    }
+
+    /* Ambient Grid & Glow Overlays */
+    .cyber-grid-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+    }
+
+    /* Frosted Glassmorphism */
+    .glass-panel {
+      background: rgba(13, 18, 29, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(6, 8, 13, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(0, 240, 255, 0.14);
+      box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Bento Card Interactive Cursor Glow */
+    .bento-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 22, 36, 0.78) 0%, rgba(9, 13, 22, 0.88) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        480px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 240, 255, 0.45),
+        rgba(255, 42, 133, 0.2) 40%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 240, 255, 0.09),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 240, 255, 0.28);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.8), 0 0 28px rgba(0, 240, 255, 0.12);
+    }
+
+    .bento-card:hover::before,
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Animated Gradient Headline */
+    .hero-gradient-text {
+      background: linear-gradient(120deg, #ffffff 10%, #00f0ff 42%, #ff2a85 75%, #f5b749 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientShine 7s ease infinite;
+    }
+
+    @keyframes gradientShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.75; transform: scale(1.06); }
+    }
+
+    .animate-pulse-slow {
+      animation: pulseSlow 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-enter {
+      animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    /* Hide scrollbar for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
 </head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-neonCyan/30">
 
+  <!-- Interactive Ambient Particle & Neural Mesh Canvas -->
+  <canvas id="ambient-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-<body style="background-color: black;">
+  <!-- Subtle Radial Ambient Glows -->
+  <div class="fixed inset-0 cyber-grid-bg pointer-events-none z-0"></div>
+  <div class="fixed -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-neonCyan/10 blur-[130px] pointer-events-none z-0 animate-pulse-slow"></div>
+  <div class="fixed top-1/3 -right-40 w-[480px] h-[480px] rounded-full bg-electricMagenta/10 blur-[130px] pointer-events-none z-0 animate-pulse-slow" style="animation-delay: 2s;"></div>
+  <div class="fixed -bottom-48 left-1/3 w-[500px] h-[500px] rounded-full bg-warmGold/10 blur-[140px] pointer-events-none z-0"></div>
 
+  <!-- 1. FLOATING GLASS NAVIGATION BAR -->
+  <header class="fixed top-3 inset-x-0 z-40 px-3 sm:px-6">
+    <nav class="max-w-7xl mx-auto glass-nav rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand Logo + Geometric SVG Emblem -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-neonCyan/20 via-electricMagenta/20 to-warmGold/20 border border-neonCyan/40 flex items-center justify-center shadow-cyan-glow group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="18,2 32,10 32,26 18,34 4,26 4,10" stroke="url(#rkgLogoGrad)" stroke-width="2" fill="rgba(0,240,255,0.06)"/>
+            <path d="M12 24V12H19.5C21.5 12 23 13.3 23 15.2C23 17.1 21.5 18.4 19.5 18.4H12M18.5 18.4L23.5 24" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="25.5" cy="11.5" r="2" fill="#ff2a85"/>
+            <defs>
+              <linearGradient id="rkgLogoGrad" x1="4" y1="2" x2="32" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00f0ff"/>
+                <stop offset="0.5" stop-color="#ff2a85"/>
+                <stop offset="1" stop-color="#f5b749"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-orbitron font-bold text-sm sm:text-base tracking-wider text-white group-hover:text-neonCyan transition-colors">
+            RKG WEB STUDIO
+          </span>
+          <span class="font-mono text-[10px] tracking-widest text-slate-400 uppercase hidden sm:block">
+            SYS.ARCH // CREATIVE.AI
+          </span>
+        </div>
+      </a>
 
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top navbar-cyberpunk">
-    <div class="container-fluid">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
-            <img src="images/logo.jpg" alt="Logo" width="32" height="32" class="cyber-logo" />
-            <span class="brand-text">RKG <span class="neon-text-blue">Web Studio</span></span>
+      <!-- Quick-Jump Category Filter Pills & Navigation Links (Desktop) -->
+      <div class="hidden lg:flex items-center gap-1.5 bg-white/[0.03] p-1 rounded-xl border border-white/[0.06]">
+        <button data-nav-filter="all" class="nav-pill active px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-neonCyan/15 text-neonCyan border border-neonCyan/30">
+          All
+        </button>
+        <button data-nav-filter="Portfolios" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all border border-transparent">
+          Portfolios
+        </button>
+        <button data-nav-filter="Tech & Infrastructure" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all border border-transparent">
+          Tech & Web
+        </button>
+        <button data-nav-filter="AI & Digital Art" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all border border-transparent">
+          AI & Art
+        </button>
+        <button data-nav-filter="Stories & Lifestyle" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all border border-transparent">
+          Storytelling & Lifestyle
+        </button>
+        <a href="#contact" class="px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-warmGold hover:bg-warmGold/10 transition-all">
+          Contact
         </a>
+      </div>
 
-        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
+      <!-- Search Bar / Command Palette Trigger -->
+      <div class="flex items-center gap-2">
+        <button id="cmd-trigger" type="button" aria-label="Search projects" class="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-neonCyan/40 text-slate-300 text-xs font-mono transition-all group">
+          <svg class="w-4 h-4 text-neonCyan group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <span class="hidden sm:inline text-slate-400">Search studio...</span>
+          <kbd class="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono bg-obsidian border border-white/15 rounded text-slate-400">
+            ⌘K
+          </kbd>
         </button>
 
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item dropdown">
-				<a class="nav-link dropdown-toggle cyber-link" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-				Portfolios
-				</a>
-				<ul class="dropdown-menu " aria-labelledby="navbarDropdown">
-				<li><a class="dropdown-item " href="#portfolio3">Portfolio 3.0</a></li>
-				<li><a class="dropdown-item " href="#portfolio2">Portfolio 2.0</a></li>
-				<li><a class="dropdown-item " href="#portfolio1">Portfolio 1.0</a></li>
-			</ul>
-				</li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#vultrix">Vultrix</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#weave">Digital Weave</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#ghibli">Ghibli Art</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#aiart">AI Art</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#cute">Cute Paws</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#epic">Epic Bites</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#prompt">AI Toolbox</a></li>
-				<li class="nav-item"><a class="nav-link cyber-link" href="#pure">Pure Path</a></li>
-                <li class="nav-item"><a class="nav-link cyber-link" href="#travel">Travel Diary</a></li>
-            </ul>
-        </div>
-    </div>
-</nav>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-white/[0.04] border border-white/10 text-slate-200 hover:text-neonCyan transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
 
-<!-- Hero -->
-
-
-    <section id="hero" class="hero-section">
-    <div class="row">
-    <div class="col-md-6">
-     <!--<div class="glass-container">
-    <h1 class="glass-text">RKG WEB STUDIO</h1>
-    <p class="glass-text">This website serves as a digital showcase for Ryan Khristen Garcia, a strategist and creative explorer. It highlights a unique fusion of technical expertise and visual design, transforming a passion for global narratives and aesthetic beauty into impactful digital experiences.</p>
-    <br>
-    <!--<a href="https://ryangarcia24.wixsite.com/rkg-portfolio" target="_blank" class="cyber-btn">
-    <span class="glitch-bit">EXPLORE →</span>
-    </a>-->
-	
-	<a class="scroll-indicator">
-    <h5 style="color: yellow;">Scroll Down</h5>
-    <div class="arrow"></div>
-	<div class="arrow"></div>
-  </a>
-   
-  </div>
-</section>
-
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-  <!-- Portfolio 3.0 -->
-  
-<section id="portfolio3" class="portfolio3-section">
-  <div class="row">
-    <div class="col-md-12">
-      <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup">
-          <h1 class="glass-text popup-title">RKG PORTFOLIO 3.0</h1>
-          <p class="popup-desc">This portfolio website showcases a dual-discipline professional identity, blending technical expertise with creative vision.</p>
-          
-          <a href="https://rkg.framer.website/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
-        </div>
-
-        <a class="cyber-btn" id="exploreBtn">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-nav rounded-2xl p-4 border border-neonCyan/20">
+      <div class="flex flex-wrap gap-2">
+        <button data-nav-filter="all" class="nav-pill-mobile px-3 py-2 rounded-xl text-xs font-mono bg-neonCyan/15 text-neonCyan border border-neonCyan/30">All (12)</button>
+        <button data-nav-filter="Portfolios" class="nav-pill-mobile px-3 py-2 rounded-xl text-xs font-mono bg-white/5 text-slate-300 border border-white/10">Portfolios</button>
+        <button data-nav-filter="Tech & Infrastructure" class="nav-pill-mobile px-3 py-2 rounded-xl text-xs font-mono bg-white/5 text-slate-300 border border-white/10">Tech & Web</button>
+        <button data-nav-filter="AI & Digital Art" class="nav-pill-mobile px-3 py-2 rounded-xl text-xs font-mono bg-white/5 text-slate-300 border border-white/10">AI & Art</button>
+        <button data-nav-filter="Stories & Lifestyle" class="nav-pill-mobile px-3 py-2 rounded-xl text-xs font-mono bg-white/5 text-slate-300 border border-white/10">Storytelling & Lifestyle</button>
+        <a href="#contact" id="mobile-contact-link" class="px-3 py-2 rounded-xl text-xs font-mono bg-warmGold/15 text-warmGold border border-warmGold/30">Contact</a>
       </div>
     </div>
-	
-  </div>
-  
+  </header>
 
-  
-</section>
+  <!-- MAIN CONTENT -->
+  <main id="top" class="relative z-10 pt-28 sm:pt-36 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
 
-<hr style="height: 2px; background-color: yellow; border: none;">
+    <!-- 2. HERO SECTION -->
+    <section class="text-center max-w-4xl mx-auto mb-16 sm:mb-24">
+      <!-- Top Architectural Badge -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-panel border border-neonCyan/30 mb-6 shadow-cyan-glow">
+        <span class="w-2 h-2 rounded-full bg-neonCyan animate-ping"></span>
+        <span class="font-mono text-[11px] sm:text-xs tracking-[0.18em] text-neonCyan uppercase font-semibold">
+          DIGITAL ARCHITECTURE • CREATIVE AI • WEB SYSTEMS
+        </span>
+      </div>
 
+      <!-- Main Gradient Headline -->
+      <h1 class="font-orbitron font-black text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.08] mb-6 hero-gradient-text">
+        RKG WEB STUDIO
+      </h1>
 
-  <!-- Portfolio 2.0 -->
+      <!-- Subtitle -->
+      <p class="text-base sm:text-xl text-slate-300/90 font-exo font-light leading-relaxed max-w-3xl mx-auto mb-9">
+        A curated digital ecosystem by <span class="text-white font-semibold">Ryan Khristen Garcia</span>—blending 15+ years of IT infrastructure mastery with generative AI art, UI/UX engineering, and global storytelling.
+      </p>
 
-<section id="portfolio2" class="portfolio2-section">
-  <video autoplay muted loop playsinline poster="images/portfolio2bg.png" class="bg-video">
-    <source src="videos/portfolio2bg.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-  <div class="video-overlay"></div>
-
-  <div class="row">
-    <div class="col-md-12">
-      <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup1">
-          <h1 class="glass-text popup-title">RKG PORTFOLIO 2.0</h1>
-          <p class="popup-desc">This website serves as the creative and technical hub for Ryan Khristen Garcia. From the precision of IT infrastructure and data security to the immersive world of AI-driven art and mythology, this gallery highlights the evolution of a brand built on technical mastery and visual exploration.</p>
-          
-          <a href="https://ryangarcia24-online.github.io/rkg/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
-        </div>
-
-        <a class="cyber-btn" id="exploreBtn1">
-          <span class="glitch-bit">EXPLORE</span>
+      <!-- Primary CTA & Quick Action -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+        <a href="#showcase" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-orbitron font-bold text-sm tracking-wider text-obsidian bg-gradient-to-r from-neonCyan via-cyan-300 to-warmGold hover:brightness-110 transition-all shadow-cyan-glow">
+          <span>EXPLORE SHOWCASE</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+          </svg>
+        </a>
+        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-mono text-sm font-medium text-slate-200 glass-panel border border-white/15 hover:border-electricMagenta/50 hover:text-white transition-all">
+          <span class="w-2 h-2 rounded-full bg-electricMagenta"></span>
+          <span>INITIATE CONNECTION</span>
         </a>
       </div>
-    </div>
-  </div>
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
- <!-- Portfolio 1.0 -->
-
-<section id="portfolio1" class="portfolio-section">
-   <div class="row">
-    <div class="col-md-12">
-      <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup2">
-          <h1 class="glass-text popup-title">RKG PORTFOLIO 1.0</h1>
-          <p class="popup-desc">This website serves as a digital showcase for Ryan Khristen Garcia, a strategist and creative explorer. It highlights a unique fusion of technical expertise and visual design, transforming a passion for global narratives and aesthetic beauty into impactful digital experiences.</p>
-          
-          <a href="https://ryangarcia24.wixsite.com/rkg-portfolio" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+      <!-- Quick Stats Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto">
+        <div class="glass-panel rounded-2xl p-4 border border-neonCyan/20 flex flex-col items-center justify-center">
+          <span class="font-orbitron font-extrabold text-2xl sm:text-3xl text-neonCyan">12</span>
+          <span class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">Digital Properties</span>
         </div>
-
-        <a class="cyber-btn" id="exploreBtn2">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+        <div class="glass-panel rounded-2xl p-4 border border-electricMagenta/20 flex flex-col items-center justify-center">
+          <span class="font-orbitron font-extrabold text-2xl sm:text-3xl text-electricMagenta">3</span>
+          <span class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">Portfolio Generations</span>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 border border-warmGold/20 flex flex-col items-center justify-center">
+          <span class="font-orbitron font-extrabold text-lg sm:text-xl text-warmGold tracking-wide">TECH × ART</span>
+          <span class="font-mono text-xs text-slate-400 uppercase tracking-wider mt-1">Dual-Discipline Identity</span>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-	
+    </section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
-    <!-- Vultrix -->
-
-   <section id="vultrix" class="vultrix-section">
-    <video autoplay muted loop playsinline poster="images/vultrixbg.png" class="bg-video">
-        <source src="videos/huly_laser_remix.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-
-    <div class="video-overlay"></div>
-
-    <div class="row">
-    <div class="col-md-12">
-   	
- <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup3">
-          <h1 class="glass-text popup-title">VULTRIX</h1>
-          <p class="popup-desc">This mockup represents a clean, professional landing page for Vultrix, a company specializing in comprehensive IT infrastructure and digital solutions. The design balances a high-tech aesthetic with a highly functional user interface.</p>
-          
-          <a href="https://rkg24.github.io/vultrix/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+    <!-- 3. INTERACTIVE CATEGORY FILTER & BENTO-BOX SHOWCASE GRID -->
+    <section id="showcase" class="scroll-mt-28">
+      <!-- Filter & Instant Search Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-8">
+        <!-- Category Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="Project Categories">
+          <button data-filter="all" class="filter-tab active shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all bg-neonCyan text-obsidian shadow-cyan-glow">
+            All Projects (12)
+          </button>
+          <button data-filter="Portfolios" class="filter-tab shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition-all glass-panel text-slate-300 hover:text-white border border-white/10">
+            Portfolios (3)
+          </button>
+          <button data-filter="Tech & Infrastructure" class="filter-tab shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition-all glass-panel text-slate-300 hover:text-white border border-white/10">
+            Tech & Infrastructure (2)
+          </button>
+          <button data-filter="AI & Digital Art" class="filter-tab shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition-all glass-panel text-slate-300 hover:text-white border border-white/10">
+            AI & Digital Art (4)
+          </button>
+          <button data-filter="Stories & Lifestyle" class="filter-tab shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition-all glass-panel text-slate-300 hover:text-white border border-white/10">
+            Stories & Lifestyle (3)
+          </button>
         </div>
 
-        <a class="cyber-btn" id="exploreBtn3">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+        <!-- Inline Instant Filter Input -->
+        <div class="relative w-full lg:w-72 shrink-0">
+          <input
+            id="inline-search"
+            type="text"
+            placeholder="Filter by keyword or theme..."
+            class="w-full pl-9 pr-8 py-2.5 rounded-xl glass-panel border border-white/10 focus:border-neonCyan/60 focus:outline-none text-xs font-mono text-white placeholder-slate-500 transition-colors"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <button id="clear-inline-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-mono">
+            ✕
+          </button>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
-     <!-- Digital Weave -->
-
-   <section id="weave" class="weave-section">
-    <div class="row">
-    <div class="col-md-12">
-   
-  <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup4">
-          <h1 class="glass-text popup-title">RKG DIGITAL WEAVE</h1>
-          <p class="popup-desc">Digital Weave represents the intricate and interconnected nature of computers, networks, and the internet. The phrase "connecting the threads" further emphasizes how these three elements are woven together to form the fabric of our modern digital world.</p>
-          
-          <a href="https://ryangarcia24-online.github.io/RKG-Digital-Weave/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+      <!-- Active Results Status Bar -->
+      <div class="flex items-center justify-between mb-6 text-xs font-mono text-slate-400">
+        <div id="results-counter">SHOWING <span class="text-neonCyan font-semibold">12</span> OF 12 DIGITAL PROPERTIES</div>
+        <div class="hidden sm:flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-neonCyan"></span>
+          <span>CLICK ANY CARD TO INSPECT ARCHITECTURE & LAUNCH</span>
         </div>
-
-        <a class="cyber-btn" id="exploreBtn4">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
       </div>
-    </div>
-  </div>
-</section>
-  
-  
-  
-  
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
-<!-- Ghibli Art -->
-
-   <section id="ghibli" class="ghibli-section">
-    <div class="row">
-    <div class="col-md-12">
-     
-  	 <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup5">
-          <h1 class="glass-text popup-title">RKG GHIBLI ART</h1>
-          <p class="popup-desc">At RKG’s Ghibli Art, we use advanced AI tools to pay homage to the hand-drawn legacy of Hayao Miyazaki and Isao Takahata. Whether you’re a lifelong fan of the films or an art enthusiast looking for a moment of peace, our collection offers a unique bridge between traditional storytelling and algorithmic creativity. "A world where every pixel tells a story and every gallery feels like a dream."</p>
-          
-          <a href="https://ryangarcia24-online.github.io/rkgsghibliart/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
-        </div>
-
-        <a class="cyber-btn" id="exploreBtn5">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+      <!-- BENTO-BOX SHOWCASE GRID -->
+      <div id="bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cards are dynamically injected by JS with rich custom SVG/Canvas generative previews -->
       </div>
-    </div>
-  </div>
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
-<!-- AI Art -->
-
-      <section id="aiart" class="aiart-section">
-    <video autoplay muted loop playsinline poster="images/aiartbg.png" class="bg-video">
-        <source src="videos/aiartbg.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-
-    <div class="video-overlay"></div>
-
-    <div class="row">
-    <div class="col-md-12">
-     
-  	 <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup6">
-          <h1 class="glass-text popup-title">RKG AI ART</h1>
-          <p class="popup-desc">At RKG AI Art, we believe that algorithms can dream. This is a sanctuary for the subconscious, a gallery where lines of code bloom into breathtaking visual poetry. Each creation is a journey into the uncharted territory of the digital mind, capturing fleeting moments of beauty, haunting narratives, and impossible vistas. Prepare to see the world not as it is, but as the machine imagines it.</p>
-          
-          <a href="https://ryangarcia24-online.github.io/RKG-AI-ART/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden glass-panel rounded-3xl p-12 text-center border border-white/10 my-8">
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-electricMagenta/15 border border-electricMagenta/40 flex items-center justify-center text-electricMagenta">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
         </div>
-
-        <a class="cyber-btn" id="exploreBtn6">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+        <h3 class="font-orbitron font-bold text-lg text-white mb-2">NO MATCHING NODES FOUND</h3>
+        <p class="text-sm text-slate-400 mb-5">Try adjusting your search query or reset the category filters.</p>
+        <button id="reset-filters-btn" type="button" class="px-5 py-2.5 rounded-xl bg-neonCyan text-obsidian font-mono text-xs font-bold hover:brightness-110 transition-all">
+          RESET ALL FILTERS
+        </button>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
+    <!-- 4. MODERN CONTACT & FOOTER SECTION -->
+    <section id="contact" class="mt-24 sm:mt-32 scroll-mt-28">
+      <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 border border-neonCyan/20 relative overflow-hidden">
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-neonCyan/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-electricMagenta/10 blur-3xl pointer-events-none"></div>
 
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left Column: Direct Studio Pitch -->
+          <div class="lg:col-span-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-warmGold/10 border border-warmGold/30 text-warmGold font-mono text-xs mb-4">
+              <span>DIRECT TRANSMISSION</span>
+            </div>
+            <h2 class="font-orbitron font-extrabold text-2xl sm:text-4xl text-white tracking-tight mb-4">
+              LET'S ARCHITECT YOUR NEXT DIGITAL EXPERIENCE
+            </h2>
+            <p class="text-slate-300/90 text-sm sm:text-base leading-relaxed mb-6">
+              Whether you need enterprise IT infrastructure consulting, bespoke web engineering, or generative AI visual systems, reach out directly to <span class="text-white font-semibold">Ryan Khristen Garcia</span>.
+            </p>
 
-<!-- Cute Paws and Funny Tail -->
+            <!-- Social Links Bar -->
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- GitHub -->
+              <a href="https://github.com/rkg24" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="p-3 rounded-xl bg-white/[0.04] hover:bg-neonCyan/15 border border-white/10 hover:border-neonCyan/40 text-slate-300 hover:text-neonCyan transition-all group" title="GitHub">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                </svg>
+              </a>
+              <!-- YouTube -->
+              <a href="https://www.youtube.com/c/RyanKhristenGarcia24" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="p-3 rounded-xl bg-white/[0.04] hover:bg-electricMagenta/15 border border-white/10 hover:border-electricMagenta/40 text-slate-300 hover:text-electricMagenta transition-all" title="YouTube">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/ryankhristengarcia" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-3 rounded-xl bg-white/[0.04] hover:bg-electricMagenta/15 border border-white/10 hover:border-electricMagenta/40 text-slate-300 hover:text-electricMagenta transition-all" title="Instagram">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <!-- RKG Hub / Linktree -->
+              <a href="https://rkg.framer.website" target="_blank" rel="noopener noreferrer" aria-label="RKG Portfolio Hub" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-warmGold/15 border border-white/10 hover:border-warmGold/40 text-slate-300 hover:text-warmGold font-mono text-xs transition-all" title="RKG Hub">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                </svg>
+                <span>RKG HUB</span>
+              </a>
+            </div>
+          </div>
 
-   <section id="cute" class="cute-section">
-    <div class="row">
-    <div class="col-md-12">
-      
-  	 <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup7">
-          <h1 class="glass-text popup-title">CUTE PAWS AND FUNNY TAILS</h1>
-          <p class="popup-desc">Welcome to the happy place where the zoomies are legendary and every purr is a standing ovation! Whether it's a tiny kitten attempting to conquer a mountain of laundry or a dog who thinks his own tail is a mortal enemy, we're here for all the adorable mishaps and heartwarming moments. Get ready for a daily dose of fluffy faces, silly antics, and unconditional love.</p>
-          
-          <a href="https://ryangarcia24-online.github.io/CutePaws-FunnyTails/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+          <!-- Right Column: Interactive Contact Cards with One-Click Copy -->
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <!-- Email Copy Card -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-neonCyan/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-neonCyan/10 border border-neonCyan/30 flex items-center justify-center text-neonCyan shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider">Electronic Mail</div>
+                  <a href="mailto:ryan.garcia24@gmail.com" class="font-mono text-sm sm:text-base text-white hover:text-neonCyan transition-colors break-all">
+                    ryan.garcia24@gmail.com
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy="ryan.garcia24@gmail.com"
+                data-label="Email address"
+                class="copy-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-neonCyan/15 hover:bg-neonCyan text-neonCyan hover:text-obsidian border border-neonCyan/30 font-mono text-xs font-semibold transition-all shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>COPY EMAIL</span>
+              </button>
+            </div>
+
+            <!-- Phone Copy Card -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-obsidian/80 border border-white/10 hover:border-electricMagenta/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-electricMagenta/10 border border-electricMagenta/30 flex items-center justify-center text-electricMagenta shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="font-mono text-[11px] text-slate-400 uppercase tracking-wider">Direct Line (UAE)</div>
+                  <a href="tel:+971501592590" class="font-mono text-sm sm:text-base text-white hover:text-electricMagenta transition-colors">
+                    +971 (50) 159-2590
+                  </a>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-copy="+971 (50) 159-2590"
+                data-label="Phone number"
+                class="copy-btn inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-electricMagenta/15 hover:bg-electricMagenta text-electricMagenta hover:text-white border border-electricMagenta/30 font-mono text-xs font-semibold transition-all shrink-0"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>COPY PHONE</span>
+              </button>
+            </div>
+          </div>
         </div>
-
-        <a class="cyber-btn" id="exploreBtn7">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
       </div>
-    </div>
-  </div>
-</section>
 
+      <!-- Footer Bar -->
+      <footer class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
+        <p class="text-center sm:text-left">
+          © Copyright 2026. All Rights Reserved by RKG | Created by RKG Web Studio
+        </p>
+        <a href="#top" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl glass-panel border border-white/10 hover:border-neonCyan/40 text-slate-300 hover:text-neonCyan transition-all">
+          <span>BACK TO TOP</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+          </svg>
+        </a>
+      </footer>
+    </section>
+  </main>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
+  <!-- PROJECT PREVIEW MODAL / DRAWER -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-card" class="modal-enter relative w-full max-w-3xl glass-panel bg-[#0b101b]/95 border border-neonCyan/30 rounded-3xl overflow-hidden shadow-2xl">
+      <!-- Close Button -->
+      <button id="close-modal-btn" type="button" aria-label="Close modal" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-xl bg-obsidian/80 hover:bg-electricMagenta text-slate-300 hover:text-white border border-white/15 flex items-center justify-center transition-all">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
 
+      <!-- Interactive Visual Header -->
+      <div id="modal-visual" class="w-full h-56 sm:h-64 relative overflow-hidden border-b border-white/10"></div>
 
-<!-- Epic Bites -->
-
-   <section id="epic" class="epic-section">
-    <div class="row">
-    <div class="col-md-12">
-     
-  <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup8">
-          <h1 class="glass-text popup-title">RKG EPIC BITES</h1>
-          <p class="popup-desc">You've found your new obsession. RKG's Epic Bites delivers powerful, snack-sized videos on global mythology. Discover the legends you never knew you needed to hear from the wildest myths of ancient India to the heroes of Mesoamerica. It’s all the depth, none of the fluff. Grab an Epic Bite!</p>
-          
-          <a href="https://ryangarcia24-online.github.io/RKG-Epic-Bites/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-8">
+        <div class="flex flex-wrap items-center gap-2.5 mb-3">
+          <span id="modal-number" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 font-mono text-xs text-neonCyan font-bold">01</span>
+          <span id="modal-category" class="px-3 py-1 rounded-lg bg-electricMagenta/15 border border-electricMagenta/30 font-mono text-xs text-electricMagenta font-medium">Category</span>
+          <span id="modal-status" class="px-3 py-1 rounded-lg bg-warmGold/10 border border-warmGold/30 font-mono text-xs text-warmGold">LIVE SYSTEM</span>
         </div>
 
-        <a class="cyber-btn" id="exploreBtn8">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+        <h3 id="modal-title" class="font-orbitron font-extrabold text-2xl sm:text-3xl text-white mb-4">
+          Project Title
+        </h3>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
+        <p id="modal-description" class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+          Project description goes here.
+        </p>
 
+        <!-- Discipline Tags -->
+        <div id="modal-tags" class="flex flex-wrap gap-2 mb-7"></div>
 
-<!-- AI Prompt Toolbox -->
-
-<section id="prompt" class="prompt-section">
-    <video autoplay muted loop playsinline poster="images/promptbg.png" class="bg-video">
-        <source src="videos/promptbg.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-
-    <div class="video-overlay"></div>
-
-    <div class="row">
-    <div class="col-md-12">
-   
- <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup9">
-          <h1 class="glass-text popup-title">RKG AI PROMPT TOOLBOX</h1>
-          <p class="popup-desc">Stop staring at a blank prompt box. The Visual Blueprint Gallery is your curated library of high-performance prompt templates, designed to bypass the trial-and-error phase and get you straight to "stunning."</p>
-          
-          <a href="https://ryangarcia24-online.github.io/RKG-AI-PROMPT-TOOLBOX/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
+        <!-- Modal Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-white/10">
+          <a id="modal-launch-link" href="https://rkg24.github.io/rkgwebstudio/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-xl font-orbitron font-bold text-xs tracking-wider text-obsidian bg-gradient-to-r from-neonCyan to-warmGold hover:brightness-110 transition-all shadow-cyan-glow">
+            <span>LAUNCH LIVE PROPERTY</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+          </a>
+          <button id="modal-secondary-close" type="button" class="w-full sm:w-auto px-5 py-3 rounded-xl font-mono text-xs text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all">
+            RETURN TO GALLERY
+          </button>
         </div>
-
-        <a class="cyber-btn" id="exploreBtn9">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
       </div>
     </div>
   </div>
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
- <!-- Pure Path Studio -->
-
-    <section id="pure" class="purepath-section">
-    <div class="row">
-    <div class="col-md-12">
-      
-  <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup10">
-          <h1 class="glass-text popup-title">PURE PATH STUDIO</h1>
-          <p class="popup-desc">At Pure Path Studio, we believe that digital art should be as expressive as it is exact. Our gallery showcases a curated collection of vector illustrations that push the boundaries of the medium, blending vibrant color palettes with elegant, flowing lines.</p>
-          
-          <a href="https://rkg24.github.io/purepathstudio/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
-        </div>
-
-        <a class="cyber-btn" id="exploreBtn10">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
+  <!-- COMMAND PALETTE MODAL (Cmd+K) -->
+  <div id="cmd-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 sm:pt-28 p-4 bg-black/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="modal-enter w-full max-w-xl glass-panel bg-[#0a0f1a]/95 border border-neonCyan/40 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/10">
+        <svg class="w-5 h-5 text-neonCyan shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input id="cmd-input" type="text" placeholder="Jump to project, category, or technology..." class="w-full bg-transparent text-sm font-mono text-white placeholder-slate-500 focus:outline-none" />
+        <button id="cmd-close" type="button" class="px-2 py-1 rounded bg-white/5 text-[11px] font-mono text-slate-400 hover:text-white">ESC</button>
+      </div>
+      <div id="cmd-results" class="max-h-80 overflow-y-auto p-2 space-y-1">
+        <!-- Populated dynamically -->
       </div>
     </div>
   </div>
-</section>
 
-<hr style="height: 2px; background-color: yellow; border: none;">
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    /**
+     * 1. COMPLETE PROJECT DATASET (All 12 RKG Web Studio Properties)
+     */
+    const PROJECTS = [
+      {
+        id: '01',
+        title: 'RKG PORTFOLIO 3.0',
+        category: 'Portfolios',
+        featured: true,
+        accent: 'cyan',
+        description: 'This portfolio website showcases a dual-discipline professional identity, blending technical expertise with creative vision.',
+        link: 'https://rkg.framer.website',
+        tags: ['Framer Architecture', 'Dual-Discipline Identity', 'Interactive UI/UX', 'Motion Design'],
+        visualType: 'portfolio3'
+      },
+      {
+        id: '02',
+        title: 'RKG PORTFOLIO 2.0',
+        category: 'Portfolios',
+        featured: false,
+        accent: 'magenta',
+        description: 'This website serves as the creative and technical hub for Ryan Khristen Garcia. From the precision of IT infrastructure and data security to the immersive world of AI-driven art and mythology, this gallery highlights the evolution of a brand built on technical mastery and visual exploration.',
+        link: 'https://ryangarcia24-online.github.io/rkg/',
+        tags: ['Creative Hub', 'IT Infrastructure', 'Data Security', 'Visual Exploration'],
+        visualType: 'portfolio2'
+      },
+      {
+        id: '03',
+        title: 'RKG PORTFOLIO 1.0',
+        category: 'Portfolios',
+        featured: false,
+        accent: 'gold',
+        description: 'This website serves as a digital showcase for Ryan Khristen Garcia, a strategist and creative explorer. It highlights a unique fusion of technical expertise and visual design, transforming a passion for global narratives and aesthetic beauty into impactful digital experiences.',
+        link: 'https://ryangarcia24.wixsite.com/rkg-portfolio',
+        tags: ['Foundational Edition', 'Digital Strategy', 'Global Narratives', 'Web Design'],
+        visualType: 'portfolio1'
+      },
+      {
+        id: '04',
+        title: 'VULTRIX',
+        category: 'Tech & Infrastructure',
+        featured: false,
+        accent: 'cyan',
+        description: 'This mockup represents a clean, professional landing page for Vultrix, a company specializing in comprehensive IT infrastructure and digital solutions. The design balances a high-tech aesthetic with a highly functional user interface.',
+        link: 'https://rkg24.github.io/vultrix/',
+        tags: ['Enterprise IT', 'Cloud & Security', 'High-Tech UI', 'Landing Page System'],
+        visualType: 'vultrix'
+      },
+      {
+        id: '05',
+        title: 'RKG DIGITAL WEAVE',
+        category: 'Tech & Infrastructure',
+        featured: false,
+        accent: 'cyan',
+        description: "Digital Weave represents the intricate and interconnected nature of computers, networks, and the internet. The phrase 'connecting the threads' further emphasizes how these three elements are woven together to form the fabric of our modern digital world.",
+        link: 'https://ryangarcia24-online.github.io/RKG-Digital-Weave/',
+        tags: ['Network Topology', 'Connected Systems', 'Cyber Architecture', 'Web Fabric'],
+        visualType: 'weave'
+      },
+      {
+        id: '06',
+        title: 'RKG GHIBLI ART',
+        category: 'AI & Digital Art',
+        featured: false,
+        accent: 'gold',
+        description: "At RKG's Ghibli Art, we use advanced AI tools to pay homage to the hand-drawn legacy of Hayao Miyazaki and Isao Takahata. Whether you're a lifelong fan of the films or an art enthusiast looking for a moment of peace, our collection offers a unique bridge between traditional storytelling and algorithmic creativity. 'A world where every pixel tells a story and every gallery feels like a dream.'",
+        link: 'https://ryangarcia24-online.github.io/rkgsghibliart/',
+        tags: ['Generative AI', 'Painterly Aesthetics', 'Anime Homage', 'Dreamscapes'],
+        visualType: 'ghibli'
+      },
+      {
+        id: '07',
+        title: 'RKG AI ART',
+        category: 'AI & Digital Art',
+        featured: false,
+        accent: 'magenta',
+        description: 'At RKG AI Art, we believe that algorithms can dream. This is a sanctuary for the subconscious, a gallery where lines of code bloom into breathtaking visual poetry. Each creation is a journey into the uncharted territory of the digital mind, capturing fleeting moments of beauty, haunting narratives, and impossible vistas. Prepare to see the world not as it is, but as the machine imagines it.',
+        link: 'https://ryangarcia24-online.github.io/RKG-AI-ART/',
+        tags: ['Neural Synthesis', 'Surreal Vistas', 'Visual Poetry', 'Latent Space'],
+        visualType: 'aiart'
+      },
+      {
+        id: '08',
+        title: 'CUTE PAWS AND FUNNY TAILS',
+        category: 'Stories & Lifestyle',
+        featured: false,
+        accent: 'gold',
+        description: "Welcome to the happy place where the zoomies are legendary and every purr is a standing ovation! Whether it's a tiny kitten attempting to conquer a mountain of laundry or a dog who thinks his own tail is a mortal enemy, we're here for all the adorable mishaps and heartwarming moments. Get ready for a daily dose of fluffy faces, silly antics, and unconditional love.",
+        link: 'https://ryangarcia24-online.github.io/CutePaws-FunnyTails/',
+        tags: ['Lifestyle Media', 'Heartwarming Content', 'Community Joy', 'Short-Form'],
+        visualType: 'paws'
+      },
+      {
+        id: '09',
+        title: 'RKG EPIC BITES',
+        category: 'Stories & Lifestyle',
+        featured: false,
+        accent: 'magenta',
+        description: "You've found your new obsession. RKG's Epic Bites delivers powerful, snack-sized videos on global mythology. Discover the legends you never knew you needed to hear from the wildest myths of ancient India to the heroes of Mesoamerica. It's all the depth, none of the fluff. Grab an Epic Bite!",
+        link: 'https://ryangarcia24-online.github.io/RKG-Epic-Bites/',
+        tags: ['Global Mythology', 'Ancient Lore', 'Micro-Documentaries', 'Storytelling'],
+        visualType: 'epicbites'
+      },
+      {
+        id: '10',
+        title: 'RKG AI PROMPT TOOLBOX',
+        category: 'AI & Digital Art',
+        featured: false,
+        accent: 'cyan',
+        description: "Stop staring at a blank prompt box. The Visual Blueprint Gallery is your curated library of high-performance prompt templates, designed to bypass the trial-and-error phase and get you straight to 'stunning.'",
+        link: 'https://ryangarcia24-online.github.io/RKG-AI-PROMPT-TOOLBOX/',
+        tags: ['Prompt Engineering', 'Visual Blueprints', 'AI Workflow', 'Template Vault'],
+        visualType: 'toolbox'
+      },
+      {
+        id: '11',
+        title: 'PURE PATH STUDIO',
+        category: 'AI & Digital Art',
+        featured: false,
+        accent: 'magenta',
+        description: 'At Pure Path Studio, we believe that digital art should be as expressive as it is exact. Our gallery showcases a curated collection of vector illustrations that push the boundaries of the medium, blending vibrant color palettes with elegant, flowing lines.',
+        link: 'https://rkg24.github.io/purepathstudio/',
+        tags: ['Vector Precision', 'Bezier Geometry', 'Vibrant Palettes', 'Digital Illustration'],
+        visualType: 'purepath'
+      },
+      {
+        id: '12',
+        title: 'RKG TRAVEL DIARY',
+        category: 'Stories & Lifestyle',
+        featured: false,
+        accent: 'gold',
+        description: "Embark on a journey with me as we wander through bustling cities, serene landscapes, and hidden gems across the globe. I'm here to share my adventures, misadventures, and the unique experiences that make traveling an unparalleled joy. Whether you're a seasoned traveler or someone dreaming of their first big trip, I hope to inspire and ignite your wanderlust. Let's explore the world together, one story at a time!",
+        link: 'https://ryangarcia24.wordpress.com/',
+        tags: ['Global Exploration', 'Travel Chronicles', 'Photography & Stories', 'Wanderlust'],
+        visualType: 'travel'
+      }
+    ];
 
-<!-- Travel Diary-->
-
-   <section id="travel" class="travel-section">
-    <div class="row">
-    <div class="col-md-12">
-    
-    <div class="button-wrapper">
-        <div class="popup-box" id="portfolioPopup11">
-          <h1 class="glass-text popup-title">RKG TRAVEL DIARY</h1>
-          <p class="popup-desc">Embark on a journey with me as we wander through bustling cities, serene landscapes, and hidden gems across the globe. I’m here to share my adventures, misadventures, and the unique experiences that make traveling an unparalleled joy. Whether you’re a seasoned traveler or someone dreaming of their first big trip, I hope to inspire and ignite your wanderlust. Let’s explore the world together, one story at a time!</p>
-          
-          <a href="https://ryangarcia24.wordpress.com/" target="_blank" class="go-btn">GO →</a>
-          
-          <div class="popup-arrow"></div>
-        </div>
-
-        <a class="cyber-btn" id="exploreBtn11">
-          <span class="glitch-bit">EXPLORE</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-
-<hr style="height: 2px; background-color: yellow; border: none;">
-
-
- 
-
-    <!------------------------------------>
-
- 
-
-
- 
-    <!-- Footer -->
-
-
-
-<section>
-
-<button id="scrollTopBtn" title="Go to top" data-text="SYSTEM_UP">
-    <span class="btn-content">▲</span>
-    <span class="btn-glitch"></span>
-</button>
-
-<footer class="footer-container">
-  <div class="footer-top">
-    <div class="footer-col">
-      <span class="label">Email :</span>
-      <p class="content" style="color: black;">ryan.garcia24@gmail.com</p>
-    </div>
-
-    <div class="footer-col">
-      <span class="label">Call Today :</span>
-      <p class="content" style="color: black;">+971 (50) 159-2590</p>
-    </div>
-
-    <div class="footer-col socials">
-      <span class="label">Social :</span>
-      <div class="icon-group">
-	  <a href="https://linktr.ee/ryangarcia24" target="_blank"> <img src="images/269156_linktree-icon.svg" alt="RKG Logo" class="social-icon"> </a>
-	  <a href="https://www.facebook.com/ryankhristengarcia" target="_blank"> <img src="images/social_facebook_fb_35.png" alt="RKG Logo" class="social-icon"> </a>
-	  <a href="https://www.instagram.com/ryankhristengarcia" target="_blank"> <img src="images/instagram_black_logo_icon_147122.svg" alt="RKG Logo" class="social-icon"> </a>
-	  <a href="https://www.youtube.com/c/RyanKhristenGarcia24" target="_blank"> <img src="images/youtube_black_logo_icon_147044.svg" alt="RKG Logo" class="social-icon"> </a>
-        </div>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <div class="footer-bottom">
-    <p>© Copyright 2026. All Rights Reserved by RKG</p>
-    <div class="created-by">
-      <span>Created by</span>
-      <img src="images/rkg_logo.jpeg" alt="RKG Logo" class="logo-circle">
-      <a href="#">RKG</a>
-    </div>
-  </div>
-</footer>
-
-
-  </div> <script>
-                // Paste the JavaScript code here
-                const scrollTopBtn = document.getElementById("scrollTopBtn");
-
-                // Show the button when the user scrolls down 200px from the top
-                window.onscroll = function () {
-                    if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-                        scrollTopBtn.style.display = "block";
-                    } else {
-                        scrollTopBtn.style.display = "none";
-                    }
-                };
-
-                // When the user clicks the button, scroll to the top
-                scrollTopBtn.addEventListener("click", () => {
-                    window.scrollTo({
-                        top: 0,
-                        behavior: "smooth" // This creates the smooth gliding effect
-                    });
-                });
-            
-
-
-
-
-            function changeBg(imageUrl) {
-    const section = document.querySelector('.portfolio-section');
-    
-    // We rewrite the background string to include your existing gradient
-    section.style.background = `radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 100%), 
-                                url('${imageUrl}') no-repeat center center/cover`;
-}
-
-
-</script>
-
-<!--RKG Portfolio 3.0-->
-<script>
-  const exploreBtn = document.getElementById('exploreBtn');
-  const portfolioPopup = document.getElementById('portfolioPopup');
-
-  exploreBtn.addEventListener('click', function(e) {
-    e.preventDefault(); // Prevents link default behavior
-    portfolioPopup.classList.toggle('active');
-  });
-
-  // Optional: Close the popup if clicking anywhere else on the screen
-  document.addEventListener('click', function(e) {
-    if (!exploreBtn.contains(e.target) && !portfolioPopup.contains(e.target)) {
-      portfolioPopup.classList.remove('active');
+    /**
+     * 2. BESPOKE PROCEDURAL SVG ARTWORK GENERATOR FOR EACH PROJECT
+     * Guarantees zero broken images/videos and tailored aesthetic depth
+     */
+    function getProjectVisualHTML(type, isLarge = false) {
+      const heightClass = isLarge ? 'h-56 sm:h-64' : 'h-44';
+      switch (type) {
+        case 'portfolio3':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#071324] via-[#0c1a30] to-[#1a0b24] overflow-hidden flex items-center justify-center">
+              <svg class="w-full h-full opacity-90" viewBox="0 0 600 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="p3g1" x1="0" y1="0" x2="600" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#00f0ff" stop-opacity="0.35"/>
+                    <stop offset="0.5" stop-color="#ff2a85" stop-opacity="0.25"/>
+                    <stop offset="1" stop-color="#f5b749" stop-opacity="0.35"/>
+                  </linearGradient>
+                </defs>
+                <!-- Architectural Browser Mockup Frame -->
+                <rect x="40" y="24" width="520" height="212" rx="14" fill="#060911" stroke="url(#p3g1)" stroke-width="1.5"/>
+                <circle cx="62" cy="42" r="4" fill="#ff2a85"/>
+                <circle cx="76" cy="42" r="4" fill="#f5b749"/>
+                <circle cx="90" cy="42" r="4" fill="#00f0ff"/>
+                <rect x="120" y="37" width="180" height="10" rx="5" fill="rgba(255,255,255,0.08)"/>
+                <!-- Split Dual-Discipline Nodes -->
+                <rect x="64" y="66" width="225" height="146" rx="10" fill="rgba(0,240,255,0.05)" stroke="rgba(0,240,255,0.28)"/>
+                <text x="80" y="92" fill="#00f0ff" font-family="monospace" font-size="11" font-weight="bold">// SYS.INFRASTRUCTURE</text>
+                <path d="M80 118H245M80 136H210M80 154H230" stroke="rgba(0,240,255,0.4)" stroke-width="2" stroke-linecap="round"/>
+                <rect x="80" y="174" width="84" height="22" rx="6" fill="#00f0ff" fill-opacity="0.2" stroke="#00f0ff"/>
+                <rect x="308" y="66" width="228" height="146" rx="10" fill="rgba(255,42,133,0.06)" stroke="rgba(255,42,133,0.32)"/>
+                <text x="324" y="92" fill="#ff2a85" font-family="monospace" font-size="11" font-weight="bold">// CREATIVE.VISION</text>
+                <circle cx="422" cy="146" r="38" stroke="url(#p3g1)" stroke-width="2" fill="rgba(245,183,73,0.08)"/>
+                <polygon points="422,120 444,158 400,158" stroke="#f5b749" stroke-width="1.8" fill="none"/>
+              </svg>
+              <div class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-obsidian/80 border border-neonCyan/40 font-mono text-[10px] text-neonCyan">
+                FLAGSHIP RELEASE • FRAMER
+              </div>
+            </div>`;
+        case 'portfolio2':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#13091f] via-[#0b1324] to-[#060911] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <circle cx="200" cy="100" r="72" stroke="#ff2a85" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 4"/>
+                <circle cx="200" cy="100" r="48" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="1.5"/>
+                <path d="M120 100H280M200 20V180" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                <polygon points="200,56 238,122 162,122" stroke="#f5b749" stroke-width="2" fill="rgba(245,183,73,0.1)"/>
+                <circle cx="200" cy="100" r="6" fill="#00f0ff"/>
+              </svg>
+            </div>`;
+        case 'portfolio1':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#191207] via-[#0c111d] to-[#06080d] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <rect x="55" y="32" width="290" height="136" rx="12" stroke="#f5b749" stroke-opacity="0.35" stroke-width="1.5"/>
+                <path d="M55 130 Q 140 70, 210 115 T 345 80" stroke="#f5b749" stroke-width="2.2" fill="none"/>
+                <path d="M55 148 Q 160 95, 230 130 T 345 105" stroke="#00f0ff" stroke-opacity="0.5" stroke-width="1.5" fill="none"/>
+                <circle cx="285" cy="64" r="14" fill="#f5b749" fill-opacity="0.25" stroke="#f5b749"/>
+              </svg>
+            </div>`;
+        case 'vultrix':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#041622] via-[#081320] to-[#06080d] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <polygon points="200,24 272,62 272,138 200,176 128,138 128,62" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="2" fill="rgba(0,240,255,0.05)"/>
+                <path d="M168 74L200 134L232 74" stroke="#00f0ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="200" cy="100" r="56" stroke="#00f0ff" stroke-opacity="0.18" stroke-dasharray="3 5"/>
+              </svg>
+            </div>`;
+        case 'weave':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#061826] via-[#0b1021] to-[#13091f] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <path d="M20 50 C 120 150, 280 50, 380 150" stroke="#00f0ff" stroke-width="2" stroke-opacity="0.7"/>
+                <path d="M20 150 C 120 50, 280 150, 380 50" stroke="#ff2a85" stroke-width="2" stroke-opacity="0.7"/>
+                <path d="M20 100 C 140 20, 260 180, 380 100" stroke="#f5b749" stroke-width="1.5" stroke-opacity="0.6"/>
+                <circle cx="115" cy="100" r="5" fill="#00f0ff"/>
+                <circle cx="200" cy="100" r="6" fill="#ffffff"/>
+                <circle cx="285" cy="100" r="5" fill="#ff2a85"/>
+              </svg>
+            </div>`;
+        case 'ghibli':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-b from-[#0e2638] via-[#1b3a4b] to-[#172a24] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <circle cx="290" cy="54" r="24" fill="#f5b749" fill-opacity="0.35"/>
+                <path d="M60 72 Q 85 52, 115 68 Q 140 50, 165 72 Z" fill="rgba(255,255,255,0.22)"/>
+                <path d="M0 155 Q 110 110, 220 145 T 400 130 V 200 H 0 Z" fill="#1f4e3d" fill-opacity="0.75"/>
+                <path d="M0 172 Q 150 135, 290 168 T 400 158 V 200 H 0 Z" fill="#0f2922"/>
+              </svg>
+            </div>`;
+        case 'aiart':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-tr from-[#1b0826] via-[#0d1326] to-[#260d1f] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <circle cx="200" cy="100" r="65" stroke="#ff2a85" stroke-width="1.5" stroke-opacity="0.5"/>
+                <ellipse cx="200" cy="100" rx="110" ry="36" transform="rotate(-22 200 100)" stroke="#00f0ff" stroke-width="1.6"/>
+                <ellipse cx="200" cy="100" rx="110" ry="36" transform="rotate(22 200 100)" stroke="#f5b749" stroke-width="1.6"/>
+                <circle cx="200" cy="100" r="14" fill="url(#aiCore)"/>
+                <defs>
+                  <radialGradient id="aiCore">
+                    <stop stop-color="#ffffff"/>
+                    <stop offset="1" stop-color="#ff2a85"/>
+                  </radialGradient>
+                </defs>
+              </svg>
+            </div>`;
+        case 'paws':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#231609] via-[#17111c] to-[#090d16] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <!-- Stylized Geometric Paw Print -->
+                <ellipse cx="200" cy="118" rx="28" ry="22" fill="#f5b749" fill-opacity="0.28" stroke="#f5b749" stroke-width="2"/>
+                <circle cx="164" cy="86" r="11" fill="#ff2a85" fill-opacity="0.28" stroke="#ff2a85" stroke-width="2"/>
+                <circle cx="188" cy="70" r="11" fill="#f5b749" fill-opacity="0.28" stroke="#f5b749" stroke-width="2"/>
+                <circle cx="214" cy="70" r="11" fill="#f5b749" fill-opacity="0.28" stroke="#f5b749" stroke-width="2"/>
+                <circle cx="236" cy="86" r="11" fill="#ff2a85" fill-opacity="0.28" stroke="#ff2a85" stroke-width="2"/>
+              </svg>
+            </div>`;
+        case 'epicbites':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#240a18] via-[#160d24] to-[#080b14] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <polygon points="200,26 268,154 132,154" stroke="#f5b749" stroke-width="2" fill="rgba(245,183,73,0.08)"/>
+                <polygon points="200,174 268,46 132,46" stroke="#ff2a85" stroke-width="1.5" stroke-opacity="0.6" fill="none"/>
+                <circle cx="200" cy="100" r="18" fill="#06080d" stroke="#00f0ff" stroke-width="2"/>
+                <polygon points="196,92 208,100 196,108" fill="#00f0ff"/>
+              </svg>
+            </div>`;
+        case 'toolbox':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#061822] via-[#0b1322] to-[#080b12] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <rect x="75" y="42" width="250" height="116" rx="12" fill="rgba(0,240,255,0.04)" stroke="#00f0ff" stroke-opacity="0.4" stroke-width="1.5"/>
+                <text x="95" y="74" fill="#00f0ff" font-family="monospace" font-size="12">/imagine prompt:</text>
+                <rect x="95" y="88" width="190" height="8" rx="4" fill="rgba(255,255,255,0.2)"/>
+                <rect x="95" y="106" width="150" height="8" rx="4" fill="rgba(255,42,133,0.45)"/>
+                <rect x="95" y="124" width="110" height="16" rx="5" fill="#00f0ff" fill-opacity="0.25" stroke="#00f0ff"/>
+              </svg>
+            </div>`;
+        case 'purepath':
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#190a24] via-[#0c1424] to-[#060911] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <path d="M70 150 C 110 30, 290 30, 330 150" stroke="#ff2a85" stroke-width="2.5" fill="none"/>
+                <line x1="110" y1="30" x2="290" y2="30" stroke="#00f0ff" stroke-dasharray="4 4"/>
+                <rect x="106" y="26" width="8" height="8" fill="#00f0ff"/>
+                <rect x="286" y="26" width="8" height="8" fill="#00f0ff"/>
+                <circle cx="70" cy="150" r="5" fill="#f5b749"/>
+                <circle cx="330" cy="150" r="5" fill="#f5b749"/>
+              </svg>
+            </div>`;
+        case 'travel':
+        default:
+          return `
+            <div class="relative w-full ${heightClass} bg-gradient-to-br from-[#091c26] via-[#131826] to-[#1f160a] overflow-hidden">
+              <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                <circle cx="200" cy="100" r="64" stroke="#f5b749" stroke-opacity="0.45" stroke-width="1.5"/>
+                <ellipse cx="200" cy="100" rx="30" ry="64" stroke="#00f0ff" stroke-opacity="0.4" stroke-width="1.2"/>
+                <line x1="136" y1="100" x2="264" y2="100" stroke="#00f0ff" stroke-opacity="0.4" stroke-width="1.2"/>
+                <polygon points="200,52 208,100 200,148 192,100" fill="#ff2a85" fill-opacity="0.6"/>
+              </svg>
+            </div>`;
+      }
     }
-  });
-</script>
 
-<!--RKG Portfolio 2.0-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn1');
-    const popup1 = document.getElementById('portfolioPopup1');
+    /**
+     * 3. RENDER BENTO GRID CARDS
+     */
+    const bentoGrid = document.getElementById('bento-grid');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCounter = document.getElementById('results-counter');
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function getAccentBadgeClasses(accent) {
+      if (accent === 'magenta') {
+        return 'bg-electricMagenta/15 text-electricMagenta border-electricMagenta/30';
+      }
+      if (accent === 'gold') {
+        return 'bg-warmGold/15 text-warmGold border-warmGold/30';
+      }
+      return 'bg-neonCyan/15 text-neonCyan border-neonCyan/30';
+    }
+
+    function renderProjects() {
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = PROJECTS.filter((project) => {
+        const matchesCategory = activeCategory === 'all' || project.category === activeCategory;
+        const matchesSearch =
+          !q ||
+          project.title.toLowerCase().includes(q) ||
+          project.description.toLowerCase().includes(q) ||
+          project.category.toLowerCase().includes(q) ||
+          project.tags.some((t) => t.toLowerCase().includes(q));
+        return matchesCategory && matchesSearch;
+      });
+
+      resultsCounter.innerHTML = `SHOWING <span class="text-neonCyan font-semibold">${filtered.length}</span> OF ${PROJECTS.length} DIGITAL PROPERTIES`;
+
+      if (filtered.length === 0) {
+        bentoGrid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      bentoGrid.innerHTML = filtered
+        .map((project) => {
+          // Featured Hero Bento Card spans 2 columns on desktop when showing All or Portfolios
+          const isHeroSpan = project.featured && (activeCategory === 'all' || activeCategory === 'Portfolios') && !q;
+          const spanClass = isHeroSpan ? 'md:col-span-2 lg:col-span-2' : 'col-span-1';
+          const badgeClass = getAccentBadgeClasses(project.accent);
+
+          return `
+            <article
+              data-project-id="${project.id}"
+              tabindex="0"
+              role="button"
+              aria-label="Explore ${project.title}"
+              class="bento-card ${spanClass} rounded-3xl flex flex-col justify-between cursor-pointer group focus:outline-none focus:ring-2 focus:ring-neonCyan"
+            >
+              <div>
+                <!-- Custom Procedural Artwork Header -->
+                <div class="relative overflow-hidden border-b border-white/[0.07]">
+                  ${getProjectVisualHTML(project.visualType, isHeroSpan)}
+                  <!-- Top Floating Pills -->
+                  <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-obsidian/85 backdrop-blur-md border border-white/15 font-mono text-xs font-bold text-white">
+                      ${project.id}
+                    </span>
+                    <span class="px-3 py-1 rounded-lg backdrop-blur-md border font-mono text-[11px] font-medium ${badgeClass}">
+                      ${project.category}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Card Content -->
+                <div class="p-6">
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <h3 class="font-orbitron font-bold ${isHeroSpan ? 'text-xl sm:text-2xl' : 'text-lg'} text-white group-hover:text-neonCyan transition-colors tracking-wide">
+                      ${project.title}
+                    </h3>
+                  </div>
+                  <p class="text-slate-300/85 text-sm leading-relaxed ${isHeroSpan ? 'line-clamp-3' : 'line-clamp-4'}">
+                    ${project.description}
+                  </p>
+                </div>
+              </div>
+
+              <!-- Card Footer Action -->
+              <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-1.5">
+                  ${project.tags
+                    .slice(0, isHeroSpan ? 3 : 2)
+                    .map(
+                      (tag) =>
+                        `<span class="px-2 py-0.5 rounded-md bg-white/[0.04] border border-white/[0.07] font-mono text-[10px] text-slate-400">${tag}</span>`
+                    )
+                    .join('')}
+                </div>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-neonCyan group-hover:translate-x-1 transition-transform shrink-0">
+                  EXPLORE →
+                </span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      attachCardListeners();
+    }
+
+    /**
+     * 4. CARD CURSOR GLOW & CLICK HANDLERS
+     */
+    function attachCardListeners() {
+      const cards = document.querySelectorAll('.bento-card');
+      cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+        });
+
+        const openHandler = () => {
+          const id = card.getAttribute('data-project-id');
+          openProjectModal(id);
+        };
+
+        card.addEventListener('click', openHandler);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
+            openHandler();
+          }
         });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+      });
     }
-});
-</script>
 
-<!--RKG Portfolio 1.0-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn2');
-    const popup1 = document.getElementById('portfolioPopup2');
+    /**
+     * 5. FILTER TABS & NAVIGATION SYNC
+     */
+    function setCategoryFilter(category) {
+      activeCategory = category;
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
+      // Update main showcase tabs
+      document.querySelectorAll('.filter-tab').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-filter') === category;
+        if (isMatch) {
+          btn.className =
+            'filter-tab active shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all bg-neonCyan text-obsidian shadow-cyan-glow';
+        } else {
+          btn.className =
+            'filter-tab shrink-0 px-4 py-2.5 rounded-xl font-mono text-xs font-medium transition-all glass-panel text-slate-300 hover:text-white border border-white/10';
+        }
+      });
 
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+      // Update top navbar pills
+      document.querySelectorAll('.nav-pill').forEach((pill) => {
+        const isMatch = pill.getAttribute('data-nav-filter') === category;
+        if (isMatch) {
+          pill.className =
+            'nav-pill active px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all bg-neonCyan/15 text-neonCyan border border-neonCyan/30';
+        } else {
+          pill.className =
+            'nav-pill px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-slate-300 hover:text-white hover:bg-white/5 transition-all border border-transparent';
+        }
+      });
+
+      renderProjects();
     }
-});
-</script>
 
-<!--Vultrix-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn3');
-    const popup1 = document.getElementById('portfolioPopup3');
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCategoryFilter(btn.getAttribute('data-filter'));
+      });
+    });
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
+    document.querySelectorAll('.nav-pill, .nav-pill-mobile').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const cat = pill.getAttribute('data-nav-filter');
+        setCategoryFilter(cat);
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
 
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    // Inline Search Input
+    const inlineSearch = document.getElementById('inline-search');
+    const clearInlineBtn = document.getElementById('clear-inline-search');
+
+    inlineSearch.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearInlineBtn.classList.toggle('hidden', !searchQuery);
+      renderProjects();
+    });
+
+    clearInlineBtn.addEventListener('click', () => {
+      searchQuery = '';
+      inlineSearch.value = '';
+      clearInlineBtn.classList.add('hidden');
+      renderProjects();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchQuery = '';
+      inlineSearch.value = '';
+      clearInlineBtn.classList.add('hidden');
+      setCategoryFilter('all');
+    });
+
+    // Mobile Menu Toggle
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    document.getElementById('mobile-contact-link').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.add('hidden');
+    });
+
+    /**
+     * 6. PROJECT PREVIEW MODAL LOGIC
+     */
+    const projectModal = document.getElementById('project-modal');
+    const modalVisual = document.getElementById('modal-visual');
+    const modalNumber = document.getElementById('modal-number');
+    const modalCategory = document.getElementById('modal-category');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDescription = document.getElementById('modal-description');
+    const modalTags = document.getElementById('modal-tags');
+    const modalLaunchLink = document.getElementById('modal-launch-link');
+
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find((p) => p.id === projectId);
+      if (!project) return;
+
+      modalVisual.innerHTML = getProjectVisualHTML(project.visualType, true);
+      modalNumber.textContent = `NODE // ${project.id}`;
+      modalCategory.textContent = project.category;
+      modalTitle.textContent = project.title;
+      modalDescription.textContent = project.description;
+      modalLaunchLink.href = project.link;
+
+      modalTags.innerHTML = project.tags
+        .map(
+          (tag) =>
+            `<span class="px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 font-mono text-xs text-slate-300">${tag}</span>`
+        )
+        .join('');
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
     }
-});
-</script>
 
-<!--RKG Digital Weave-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn4');
-    const popup1 = document.getElementById('portfolioPopup4');
-
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    function closeProjectModal() {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+      document.body.style.overflow = '';
     }
-});
-</script>
 
-<!--RKG Ghibli Art-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn5');
-    const popup1 = document.getElementById('portfolioPopup5');
+    document.getElementById('close-modal-btn').addEventListener('click', closeProjectModal);
+    document.getElementById('modal-secondary-close').addEventListener('click', closeProjectModal);
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) closeProjectModal();
+    });
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
+    /**
+     * 7. COMMAND PALETTE (Cmd+K / Ctrl+K)
+     */
+    const cmdModal = document.getElementById('cmd-modal');
+    const cmdInput = document.getElementById('cmd-input');
+    const cmdResults = document.getElementById('cmd-results');
+
+    function renderCommandResults(query = '') {
+      const q = query.trim().toLowerCase();
+      const matches = PROJECTS.filter(
+        (p) =>
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.tags.some((t) => t.toLowerCase().includes(q))
+      );
+
+      if (matches.length === 0) {
+        cmdResults.innerHTML = `<div class="p-6 text-center font-mono text-xs text-slate-400">No studio modules match "${query}"</div>`;
+        return;
+      }
+
+      cmdResults.innerHTML = matches
+        .map(
+          (p) => `
+          <button
+            type="button"
+            data-cmd-id="${p.id}"
+            class="cmd-item w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-neonCyan/15 flex items-center justify-between gap-3 transition-colors group"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-mono text-xs text-neonCyan font-bold">${p.id}</span>
+              <span class="font-orbitron text-xs sm:text-sm text-white group-hover:text-neonCyan truncate">${p.title}</span>
+            </div>
+            <span class="font-mono text-[10px] text-slate-400 shrink-0">${p.category}</span>
+          </button>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('.cmd-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const id = item.getAttribute('data-cmd-id');
+          closeCommandPalette();
+          openProjectModal(id);
         });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+      });
     }
-});
-</script>
 
-<!--RKG AI Art-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn6');
-    const popup1 = document.getElementById('portfolioPopup6');
-
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    function openCommandPalette() {
+      cmdModal.classList.remove('hidden');
+      cmdModal.classList.add('flex');
+      cmdInput.value = '';
+      renderCommandResults('');
+      setTimeout(() => cmdInput.focus(), 50);
     }
-});
-</script>
 
-<!--Cute Paws & Funny Tails-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn7');
-    const popup1 = document.getElementById('portfolioPopup7');
-
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    function closeCommandPalette() {
+      cmdModal.classList.add('hidden');
+      cmdModal.classList.remove('flex');
     }
-});
-</script>
 
-<!--RKG Epic Bites-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn8');
-    const popup1 = document.getElementById('portfolioPopup8');
+    document.getElementById('cmd-trigger').addEventListener('click', openCommandPalette);
+    document.getElementById('cmd-close').addEventListener('click', closeCommandPalette);
+    cmdModal.addEventListener('click', (e) => {
+      if (e.target === cmdModal) closeCommandPalette();
+    });
+    cmdInput.addEventListener('input', (e) => renderCommandResults(e.target.value));
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal.classList.contains('hidden')) {
+          openCommandPalette();
+        } else {
+          closeCommandPalette();
+        }
+      } else if (e.key === 'Escape') {
+        closeCommandPalette();
+        closeProjectModal();
+      }
+    });
 
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    /**
+     * 8. ONE-CLICK CLIPBOARD COPY & TOAST NOTIFICATIONS
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto glass-panel bg-[#0c1322]/95 border border-neonCyan/50 text-white px-4 py-3 rounded-xl shadow-cyan-glow flex items-center gap-2.5 font-mono text-xs modal-enter';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full bg-neonCyan"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
     }
-});
-</script>
 
-<!--RKG AI Prompt Toolbox-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn9');
-    const popup1 = document.getElementById('portfolioPopup9');
-
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    function copyTextToClipboard(text, label) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard: ${text}`);
+      } catch (err) {
+        showToast(`Unable to copy ${label}. Please copy manually.`);
+      }
+      document.body.removeChild(textarea);
     }
-});
-</script>
 
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const text = btn.getAttribute('data-copy');
+        const label = btn.getAttribute('data-label');
+        copyTextToClipboard(text, label);
+      });
+    });
 
-<!--Pure Path Studio-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn10');
-    const popup1 = document.getElementById('portfolioPopup10');
+    /**
+     * 9. INTERACTIVE AMBIENT PARTICLE MESH CANVAS
+     */
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null };
 
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
-        });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initParticles();
     }
-});
-</script>
 
-
-<!--RKG Travel Diary-->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    const btn1 = document.getElementById('exploreBtn11');
-    const popup1 = document.getElementById('portfolioPopup11');
-
-    if (btn1 && popup1) {
-        btn1.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation(); // Stops the click from immediately closing the popup
-            popup1.classList.toggle('active');
+    function initParticles() {
+      const count = Math.min(55, Math.floor((canvas.width * canvas.height) / 24000));
+      const colors = ['#00f0ff', '#ff2a85', '#f5b749'];
+      particles = [];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          radius: Math.random() * 1.8 + 0.8,
+          color: colors[i % colors.length]
         });
-
-        // Close the popup if you click anywhere else on the screen
-        document.addEventListener('click', function(event) {
-            if (!btn1.contains(event.target) && !popup1.contains(event.target)) {
-                popup1.classList.remove('active');
-            }
-        });
+      }
     }
-});
-</script>
 
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
 
+    window.addEventListener('resize', resizeCanvas);
 
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
 
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
 
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.55;
+        ctx.fill();
 
+        // Connect nearby nodes
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = '#00f0ff';
+            ctx.globalAlpha = (1 - dist / 130) * 0.14;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
 
+        // Subtle mouse tether
+        if (mouse.x !== null && mouse.y !== null) {
+          const mdx = p.x - mouse.x;
+          const mdy = p.y - mouse.y;
+          const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
+          if (mdist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = '#ff2a85';
+            ctx.globalAlpha = (1 - mdist / 160) * 0.22;
+            ctx.lineWidth = 0.9;
+            ctx.stroke();
+          }
+        }
+      }
 
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateParticles);
+    }
 
-<!-- Bootstrap 5 JS (CDN) -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    // Initialize App on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      resizeCanvas();
+      animateParticles();
+      renderProjects();
+    });
+  </script>
 </body>
 </html>
-
-
-
-
